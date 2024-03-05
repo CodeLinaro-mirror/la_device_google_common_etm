@@ -1,0 +1,9 @@
+on init
+    start insmod_sh_etm
+
+service insmod_sh_etm /vendor/bin/insmod.sh /vendor/etc/init.insmod.etm.cfg
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
