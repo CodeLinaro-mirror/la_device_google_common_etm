@@ -17,7 +17,7 @@
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
 # Init files
 PRODUCT_COPY_FILES += \
-	device/google/common/etm/init.etm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.etm.rc
+	device/google/common/etm/init.etm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.etm.rc
 
 # insmod files
 PRODUCT_COPY_FILES += \
