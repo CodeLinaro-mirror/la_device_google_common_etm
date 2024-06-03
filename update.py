@@ -20,6 +20,7 @@ import argparse
 
 import logging
 import os
+from pathlib import Path
 import shutil
 import stat
 import textwrap
@@ -54,19 +55,22 @@ def fetch_artifact(branch: str, build: str, target: str, name: str) -> None:
 
 def fetch_etm_modules(branch: str, build: str, install_dir: str) -> None:
     """Installs the device specific components of the release."""
-
-    if not os.path.isdir(install_dir):
-        os.makedirs(install_dir)
+    install_dir = Path(install_dir)
+    install_dir.mkdir(exist_ok=True)
     for name in ETM_MODULES:
         fetch_artifact(branch, build, ETM_MODULE_TARGET, name)
-        shutil.move(name, install_dir)
+        dest_file = install_dir / name
+        if dest_file.is_file():
+            dest_file.unlink()
+        shutil.move(name, dest_file)
 
 
 def get_args():
     """Parses and returns command line arguments."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('-b', '--branch', default='kernel-android14-gs-pixel-6.1',
-                        choices=['kernel-android14-gs-pixel-6.1'],
+                        choices=['kernel-android14-gs-pixel-6.1',
+                                 'kernel-android14-gs-pixel-5.15-24Q3'],
                         help='Branch to pull build from.')
     parser.add_argument('--build', required=True, help='Build number to pull.')
     parser.add_argument('-o', dest='install_dir', required=True,
