@@ -1,0 +1,12 @@
+on init
+    start insmod_sh_etm
+
+service insmod_sh_etm /vendor/bin/insmod.sh /vendor/etc/init.insmod.etm.cfg
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+
+on property:profcollectd.etr.probe=1
+    write /sys/bus/amba/drivers_probe 2b00a000.etr
