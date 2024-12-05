@@ -30,6 +30,13 @@ else ifeq ($(TARGET_LINUX_KERNEL_VERSION),6.1)
                                    device/google/common/etm/6_1/coresight-etm4x.ko \
                                    device/google/common/etm/6_1/coresight-funnel.ko \
                                    device/google/common/etm/6_1/coresight-tmc.ko
+
+else ifeq ($(TARGET_LINUX_KERNEL_VERSION),6.6)
+    BOARD_VENDOR_KERNEL_MODULES += device/google/common/etm/6_6/coresight.ko \
+                                   device/google/common/etm/6_6/coresight-etm4x.ko \
+                                   device/google/common/etm/6_6/coresight-funnel.ko \
+                                   device/google/common/etm/6_6/coresight-tmc.ko
+
 endif
 
 endif
