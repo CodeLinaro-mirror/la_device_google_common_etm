@@ -69,7 +69,8 @@ def get_args():
     """Parses and returns command line arguments."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('-b', '--branch', default='kernel-android14-gs-pixel-6.1',
-                        choices=['kernel-android14-gs-pixel-6.1',
+                        choices=['kernel-pixel-android15-gs-pixel-6.6',
+                                 'kernel-android14-gs-pixel-6.1',
                                  'kernel-android14-gs-pixel-5.15-24Q3'],
                         help='Branch to pull build from.')
     parser.add_argument('--build', required=True, help='Build number to pull.')
