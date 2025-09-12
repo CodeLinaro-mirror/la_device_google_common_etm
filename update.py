@@ -26,8 +26,6 @@ import stat
 import textwrap
 
 
-ETM_MODULE_TARGET = 'etm_kernel_modules'
-
 ETM_MODULES = ['coresight.ko', 'coresight-etm4x.ko', 'coresight-funnel.ko', 'coresight-tmc.ko']
 
 
@@ -53,12 +51,19 @@ def fetch_artifact(branch: str, build: str, target: str, name: str) -> None:
     check_call(cmd)
 
 
+def get_etm_module_target(branch: str) -> str:
+    if branch == 'kernel-pixel-android16-gs-pixel-6.12':
+        return 'muzel'
+    return 'etm_kernel_modules'
+
+
 def fetch_etm_modules(branch: str, build: str, install_dir: str) -> None:
     """Installs the device specific components of the release."""
     install_dir = Path(install_dir)
     install_dir.mkdir(exist_ok=True)
+    target = get_etm_module_target(branch)
     for name in ETM_MODULES:
-        fetch_artifact(branch, build, ETM_MODULE_TARGET, name)
+        fetch_artifact(branch, build, target, name)
         dest_file = install_dir / name
         if dest_file.is_file():
             dest_file.unlink()
@@ -68,8 +73,9 @@ def fetch_etm_modules(branch: str, build: str, install_dir: str) -> None:
 def get_args():
     """Parses and returns command line arguments."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('-b', '--branch', default='kernel-android14-gs-pixel-6.1',
-                        choices=['kernel-pixel-android15-gs-pixel-6.6',
+    parser.add_argument('-b', '--branch', required=True,
+                        choices=['kernel-pixel-android16-gs-pixel-6.12',
+                                 'kernel-pixel-android15-gs-pixel-6.6',
                                  'kernel-android14-gs-pixel-6.1',
                                  'kernel-android14-gs-pixel-5.15-24Q3'],
                         help='Branch to pull build from.')
