@@ -20,29 +20,32 @@
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
 
 ifeq ($(TARGET_LINUX_KERNEL_VERSION),5.15)
-    BOARD_VENDOR_KERNEL_MODULES += device/google/common/etm/5_15/coresight.ko \
-                                   device/google/common/etm/5_15/coresight-etm4x.ko \
-                                   device/google/common/etm/5_15/coresight-funnel.ko \
-                                   device/google/common/etm/5_15/coresight-tmc.ko
+    _to_add := device/google/common/etm/5_15/coresight.ko \
+               device/google/common/etm/5_15/coresight-etm4x.ko \
+               device/google/common/etm/5_15/coresight-funnel.ko \
+               device/google/common/etm/5_15/coresight-tmc.ko
 
 else ifeq ($(TARGET_LINUX_KERNEL_VERSION),6.1)
-    BOARD_VENDOR_KERNEL_MODULES += device/google/common/etm/6_1/coresight.ko \
-                                   device/google/common/etm/6_1/coresight-etm4x.ko \
-                                   device/google/common/etm/6_1/coresight-funnel.ko \
-                                   device/google/common/etm/6_1/coresight-tmc.ko
+    _to_add := device/google/common/etm/6_1/coresight.ko \
+               device/google/common/etm/6_1/coresight-etm4x.ko \
+               device/google/common/etm/6_1/coresight-funnel.ko \
+               device/google/common/etm/6_1/coresight-tmc.ko
 
 else ifeq ($(TARGET_LINUX_KERNEL_VERSION),6.6)
-    BOARD_VENDOR_KERNEL_MODULES += device/google/common/etm/6_6/coresight.ko \
-                                   device/google/common/etm/6_6/coresight-etm4x.ko \
-                                   device/google/common/etm/6_6/coresight-funnel.ko \
-                                   device/google/common/etm/6_6/coresight-tmc.ko
+    _to_add := device/google/common/etm/6_6/coresight.ko \
+               device/google/common/etm/6_6/coresight-etm4x.ko \
+               device/google/common/etm/6_6/coresight-funnel.ko \
+               device/google/common/etm/6_6/coresight-tmc.ko
 
 else ifeq ($(TARGET_LINUX_KERNEL_VERSION),6.12)
-    BOARD_VENDOR_KERNEL_MODULES += device/google/common/etm/6_12/coresight.ko \
-                                   device/google/common/etm/6_12/coresight-etm4x.ko \
-                                   device/google/common/etm/6_12/coresight-funnel.ko \
-                                   device/google/common/etm/6_12/coresight-tmc.ko
-
+    _to_add := device/google/common/etm/6_12/coresight.ko \
+               device/google/common/etm/6_12/coresight-etm4x.ko \
+               device/google/common/etm/6_12/coresight-funnel.ko \
+               device/google/common/etm/6_12/coresight-tmc.ko
 endif
+
+BOARD_VENDOR_KERNEL_MODULES += $(_to_add)
+BOARD_KERNEL_MODULES_ZIP_EXTRA_VENDOR_KERNEL_MODULES += $(_to_add)
+_to_add :=
 
 endif
