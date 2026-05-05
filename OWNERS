@@ -1,2 +1,2 @@
 yabinc@google.com
-include platform/prebuilts/clang/host/linux-x86:/OWNERS
+include pixel/android/platform/prebuilts/clang/host/linux-x86:/OWNERS # original: include platform/prebuilts/clang/host/linux-x86:/OWNERS
