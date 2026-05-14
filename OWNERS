@@ -1,2 +1,3 @@
 yabinc@google.com
-include pixel/android/platform/prebuilts/clang/host/linux-x86:/OWNERS # original: include platform/prebuilts/clang/host/linux-x86:/OWNERS
+# OWNERS-FIX-ORIGINAL: include platform/prebuilts/clang/host/linux-x86:/OWNERS
+include pixel/android/platform/prebuilts/clang/host/linux-x86:/OWNERS
