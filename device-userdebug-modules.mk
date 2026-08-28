@@ -16,8 +16,6 @@
 
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
 
-ifneq ($(TARGET_LINUX_KERNEL_VERSION),5.10)
-
 # Init files
 PRODUCT_COPY_FILES += \
 	device/google/common/etm/$(TARGET_BOARD_PLATFORM).init.etm.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.etm.rc
@@ -25,7 +23,5 @@ PRODUCT_COPY_FILES += \
 # insmod files
 PRODUCT_COPY_FILES += \
 	device/google/common/etm/init.insmod.etm.cfg:$(TARGET_COPY_OUT_VENDOR)/etc/init.insmod.etm.cfg
-
-endif
 
 endif

@@ -19,13 +19,7 @@
 
 ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
 
-ifeq ($(TARGET_LINUX_KERNEL_VERSION),5.15)
-    _to_add := device/google/common/etm/5_15/coresight.ko \
-               device/google/common/etm/5_15/coresight-etm4x.ko \
-               device/google/common/etm/5_15/coresight-funnel.ko \
-               device/google/common/etm/5_15/coresight-tmc.ko
-
-else ifeq ($(TARGET_LINUX_KERNEL_VERSION),6.1)
+ifeq ($(TARGET_LINUX_KERNEL_VERSION),6.1)
     _to_add := device/google/common/etm/6_1/coresight.ko \
                device/google/common/etm/6_1/coresight-etm4x.ko \
                device/google/common/etm/6_1/coresight-funnel.ko \
